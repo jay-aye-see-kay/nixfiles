@@ -54,9 +54,8 @@ IGNORED = [
     # handled separately via dots/rex/custom-themes.json
     "Workspace.customThemes",
     # settings deliberately left per-machine / at Rex's default
-    "Workspace.darkThemeID", "Workspace.inactivePaneFadeMode",
+    "Workspace.darkThemeID",
     "Workspace.tintsPanesWithProgramBackground",
-    "Workspace.usesStandardInactiveWindowPaneStyles",
     "Workspace.terminalFontSmoothing",
     "Workspace.tabsFillAvailableSpace", "Workspace.tabIconCount",
     "Workspace.tabIconTintMode", "Workspace.sidebarWidth",

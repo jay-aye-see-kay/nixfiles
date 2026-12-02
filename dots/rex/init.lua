@@ -57,9 +57,10 @@ for key, a in pairs({
 	rex.bind(key, a.name)
 end
 
--- Scroll scrollback a page (ctrl+u/d plus shift, so the shell keeps ctrl+u/d).
-rex.bind("ctrl+shift+u", "client.scroll.page_up")
-rex.bind("ctrl+shift+d", "client.scroll.page_down")
+-- Scroll scrollback half a page, like ctrl+u/d in vim (plus shift, so the
+-- shell keeps ctrl+u/d).
+rex.bind("ctrl+shift+u", "client.scroll.pages", { count = -0.5 })
+rex.bind("ctrl+shift+d", "client.scroll.pages", { count = 0.5 })
 
 -- ctrl+shift+n toggles a floating nvim on today's daily note (like <leader>nl in nvim).
 -- It's one long-lived nvim found by its block label: shown/focused, hidden when
@@ -128,38 +129,58 @@ end
 
 rex.bind("ctrl+shift+n", toggle_notes)
 
--- cmd+o opens a project as a new session: fzf over zoxide's directories in a
--- floating pane, then a session labelled after the directory, then the app's
--- own rename prompt to accept or change that label.
--- The picker is a shell script because Lua has no input UI; the floating pane
--- closes itself when the script exits. Client actions run from the CLI here
--- (session.select/rename) rely on Remote Control, which rex.nix turns on.
-local OPEN_SESSION_SCRIPT = [[
-set -e
-dir=$(zoxide query --list | fzf --scheme=path --layout=reverse --prompt='open session> ' --preview='ls -A {}') || exit 0
-id=$(rex new "$(basename "$dir")" --cwd "$dir" --json | jq --raw-output '.session_id')
-rex do session.select session_id="$id"
-rex do session.rename
-]]
+-- cmd+o opens a project as a new session: pick one of zoxide's directories in
+-- the command palette, accept or change the session name (the directory's
+-- name), then switch to the new session.
+local HOME = os.getenv("HOME") or ""
+
+local function open_session()
+	-- the server's PATH may not include the nix profile
+	local r, err = rex.exec({ "zoxide", "query", "--list" }, {
+		env = { PATH = HOME .. "/.nix-profile/bin:" .. (os.getenv("PATH") or "/usr/bin:/bin") },
+	})
+	if not (r and r.ok) then
+		rex.log("warn", "open_session: zoxide failed: " .. tostring(r and r.stderr or err))
+		return
+	end
+
+	local items = {}
+	for dir in r.stdout:gmatch("[^\n]+") do
+		-- rex.ui.pick takes at most 2,000 items; zoxide lists the best first
+		if #items == 2000 then
+			break
+		end
+		local pretty = dir
+		if dir:sub(1, #HOME + 1) == HOME .. "/" then
+			pretty = "~" .. dir:sub(#HOME + 1)
+		end
+		items[#items + 1] = { id = dir, title = dir:match("[^/]+$") or dir, subtitle = pretty, icon = "folder" }
+	end
+
+	local dir = rex.ui.pick({ title = "Open session", placeholder = "Filter directories", items = items })
+	if dir == nil then
+		return
+	end
+	local label = rex.ui.input({ title = "Session name", value = dir:match("[^/]+$") or dir, confirm = "Open session" })
+	if label == nil then
+		return
+	end
+
+	local session = assert(rex.call("session.create", {
+		label = label,
+		initial_windows = {
+			{ layout = { block = { flavor = "com.superlogical.terminal.shell", options = { cwd = dir } } } },
+		},
+	}))
+	rex.client.queue("session.select", { session_id = session.session_id })
+end
 
 rex.action({
 	name = "open_session",
 	title = "Open Directory as Session…",
-	description = "Pick a directory with fzf, then start a named session there.",
+	description = "Pick a directory zoxide knows, then start a named session there.",
 	keywords = "new session project directory zoxide",
-	run = function()
-		assert(rex.session.new_layer({
-			bounds = { 0.2, 0.15, 0.6, 0.6 },
-			focus = true,
-			layout = {
-				block = {
-					flavor = "com.superlogical.terminal.shell",
-					label = "open-session",
-					options = { command = { "sh", "-c", OPEN_SESSION_SCRIPT } },
-				},
-			},
-		}))
-	end,
+	run = open_session,
 })
 
 rex.bind("cmd+o", "open_session")

@@ -17,7 +17,7 @@ in
     # - ctrl+h/j/k/l moves between Rex panes, but weka's nvim has no
     #   smart-splits, so focus doesn't come back out of nvim
     # - ctrl+shift+n notes: there's no ~/obsidian/notes on weka
-    # - cmd+o open session: weka has no zoxide, fzf or jq
+    # - cmd+o open session: weka has no zoxide
     xdg.configFile."rex/init.lua".source = config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixfiles/dots/rex/init.lua";
 
@@ -36,8 +36,8 @@ in
       "Workspace.shellIconTheme" = "default";
       "Workspace.appearance" = "light";
       "Workspace.interfaceStyle" = "blendTheme";
-      # glass lets nvim's transparent background show through
-      "Workspace.usesPaneGlass" = true;
+      # "Pane material: Glass", lights pane edges with the colors beneath them
+      "Workspace.prefersSampledPaneRim" = true;
       "Workspace.terminalPaddingColor" = "background";
       "Workspace.terminalSelectionForeground" = "theme";
 
