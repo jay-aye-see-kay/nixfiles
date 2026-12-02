@@ -48,6 +48,9 @@ IGNORED = [
     "SUHasLaunchedBefore", "SUUpdateGroupIdentifier", "SUScheduledCheckInterval",
     "Workspace.lastFocusedSession", "Workspace.programActivitySeen",
     "Workspace.sidebarCollapsed", "rex.server.web-client-origin-patterns",
+    "Shortcuts.*Prompt", "Workspace.mutedTabs", "Workspace.unreadMarks",
+    "Workspace.activityGroupingResetToPriority",
+    "Workspace.launchKeyboardLayoutID",
     # handled separately via dots/rex/custom-themes.json
     "Workspace.customThemes",
     # settings deliberately left per-machine / at Rex's default
@@ -58,6 +61,10 @@ IGNORED = [
     "Workspace.tabsFillAvailableSpace", "Workspace.tabIconCount",
     "Workspace.tabIconTintMode", "Workspace.sidebarWidth",
     "rex.server.block-plugin-reload-enabled",
+    # used at both edges
+    "Workspace.tabBarEdge",
+    # superseded by Workspace.paneHeaderVisibility
+    "Workspace.showsPaneHeaders",
 ]
 
 def ignored(key):

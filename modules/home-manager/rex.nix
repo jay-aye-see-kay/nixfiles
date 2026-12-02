@@ -30,7 +30,10 @@ in
       "Workspace.lightThemeID" = "custom-DD1CEEE1-FC58-4929-B534-60FBCFCFBC8A";
       "Workspace.animationStyle" = "snappy";
       "Workspace.paneDensity" = "compact";
-      "Workspace.showsPaneHeaders" = true;
+      "Workspace.paneHeaderVisibility" = "always";
+      "Workspace.showsActivePaneBorder" = false;
+      "Workspace.appIcon" = "shell";
+      "Workspace.shellIconTheme" = "default";
       "Workspace.appearance" = "light";
       "Workspace.interfaceStyle" = "blendTheme";
       # glass lets nvim's transparent background show through
@@ -46,13 +49,16 @@ in
 
       # cursor
       "Workspace.terminalCursorStyle" = "block";
-      "Workspace.cursorShadersEnabled" = true;
+      "Workspace.cursorShadersEnabled" = false;
       "Workspace.cursorShader" = "warp";
+      "Workspace.terminalCursorBlinkUsesCustomInterval" = false;
+      "Workspace.terminalCursorBlinkIntervalMilliseconds" = 500;
 
       # tabs and sidebar
       "Workspace.tabStyle" = "horizontal";
       "Workspace.sidebarPosition" = "left";
       "Workspace.sidebarShowsActivity" = false;
+      "Workspace.activityGrouping" = "priority";
       "Workspace.sidebarSwipe" = "off";
       "Workspace.sidebarTextPointSize" = 13.0;
 
