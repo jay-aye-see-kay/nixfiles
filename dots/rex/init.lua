@@ -57,10 +57,9 @@ for key, a in pairs({
 	rex.bind(key, a.name)
 end
 
--- Scroll scrollback half a page, like ctrl+u/d in vim (plus shift, so the
--- shell keeps ctrl+u/d).
-rex.bind("ctrl+shift+u", "client.scroll.pages", { count = -0.5 })
-rex.bind("ctrl+shift+d", "client.scroll.pages", { count = 0.5 })
+-- cmd+; enters copy mode, a free two-key shortcut (cmd+esc didn't work).
+-- shift+cmd+c, the default, still works too.
+rex.bind("cmd+;", "pane.copy_mode.enter")
 
 -- ctrl+shift+n toggles a floating nvim on today's daily note (like <leader>nl in nvim).
 -- It's one long-lived nvim found by its block label: shown/focused, hidden when
