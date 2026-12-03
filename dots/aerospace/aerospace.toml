@@ -20,6 +20,8 @@ run = 'move-node-to-workspace 5'
 [mode.main.binding]
 alt-enter = 'exec-and-forget open -n /Applications/Ghostty.app'
 alt-b = 'exec-and-forget open -n /Applications/Firefox.app'
+# Jamf Connect temporary admin. Full path because aerospace doesn't inherit the shell PATH
+alt-shift-a = 'exec-and-forget /opt/homebrew/bin/elevator up'
 
 alt-shift-q = 'close'
 alt-q = 'balance-sizes'
