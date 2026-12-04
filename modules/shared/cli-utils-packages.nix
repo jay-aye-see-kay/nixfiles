@@ -87,7 +87,7 @@ platformSpecificPackages ++ [
   imagemagick # image conversion/inspection; ffmpeg covers video
   exiftool # read media metadata
   difftastic # syntax-aware diffs, `git difft` (delta is also installed)
-  pkgs-unstable.worktrunk
+  worktrunk
 
   # document conversion
   # pandoc pipes to/from many text formats, but cannot READ pdf itself:

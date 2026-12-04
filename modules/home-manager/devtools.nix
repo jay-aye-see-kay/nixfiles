@@ -49,11 +49,11 @@ in
       exercism
 
       # Kubernetes
-      pkgs-unstable.kubectl
+      kubectl
 
       # LSPs
       godef
-      pkgs-unstable.gopls
+      gopls
       tailwindcss-language-server
       bash-language-server
       dockerfile-language-server
