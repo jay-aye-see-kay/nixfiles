@@ -86,7 +86,7 @@ in
 #### Platform Conditionals
 
 ```nix
-if pkgs.stdenv.isLinux then linuxPackages else darwinPackages
+if pkgs.stdenv.hostPlatform.isLinux then linuxPackages else darwinPackages
 ```
 
 ### Shell Scripts

@@ -3,7 +3,7 @@
 # and its own secrets (.secret, .session_secret) live in the data dir. Data is
 # its own ZFS dataset, rpool/crypt/data/mealie.
 # @see: https://docs.mealie.io/documentation/getting-started/installation/backend-config/
-{ config, pkgs-unstable, ... }:
+{ config, ... }:
 let
   port = 9000;
   proxyPort = 9010;
@@ -24,9 +24,8 @@ in
 
   services.mealie = {
     enable = true;
-    # Unstable: the data has already been migrated by 3.20, and stable has
-    # 3.16. Never go back to an older version than the data has seen.
-    package = pkgs-unstable.mealie;
+    # The data has been migrated by 3.31 (nixpkgs 26.11). Never go back to
+    # an older version than the data has seen.
     listenAddress = "127.0.0.1";
     inherit port;
     credentialsFile = config.sops.templates."mealie.env".path;

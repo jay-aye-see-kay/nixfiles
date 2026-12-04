@@ -24,7 +24,6 @@ in
     # passphrase prompt. See "Reboots and unlocking" in README.md.
     # @see: https://elis.nu/blog/2026/04/nixos-zfs-remote-unlock-over-ssh/
     initrd = {
-      systemd.enable = true;
       # Onboard Realtek RTL8111, renamed to lan0. Its network is shared with
       # stage 2, see network.nix.
       availableKernelModules = [ "r8169" ];

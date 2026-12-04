@@ -24,7 +24,7 @@ let
     pkgs.pdfarranger
     pkgs.prusa-slicer
     pkgs.syncthing
-    pkgs-unstable.calibre
+    pkgs.calibre
     pkgs-unstable.opencode
     pkgs-unstable.devbox
 
@@ -59,19 +59,19 @@ in
     "${config.home.homeDirectory}/nixfiles/dots/nvim";
 
   xdg.configFile."karabiner/karabiner.json" = {
-    enable = pkgs.stdenv.isDarwin;
+    enable = pkgs.stdenv.hostPlatform.isDarwin;
     source = config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixfiles/dots/karabiner.json";
   };
 
   xdg.configFile."aerospace" = {
-    enable = pkgs.stdenv.isDarwin;
+    enable = pkgs.stdenv.hostPlatform.isDarwin;
     source = config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixfiles/dots/aerospace";
   };
 
   xdg.configFile."hunk" = {
-    enable = pkgs.stdenv.isDarwin;
+    enable = pkgs.stdenv.hostPlatform.isDarwin;
     source = config.lib.file.mkOutOfStoreSymlink
       "${config.home.homeDirectory}/nixfiles/dots/hunk";
   };
@@ -107,7 +107,7 @@ in
         "git-guess-default-branch"
         (builtins.readFile ../../scripts/guess-default-branch.sh))
     ]
-    ++ (if pkgs.stdenv.isLinux then linuxOnlyPackages else darwinOnlyPackages);
+    ++ (if pkgs.stdenv.hostPlatform.isLinux then linuxOnlyPackages else darwinOnlyPackages);
 
   # Development tools (LSPs, formatters, runtimes, etc) are in ../features/devtools.nix
   # Enable per-host in flake.nix by setting features.devtools.enable = true;
@@ -155,7 +155,7 @@ in
         quit-after-last-window-closed = true;
         shell-integration-features = "ssh-env";
       };
-    } // (if pkgs.stdenv.isDarwin then {
+    } // (if pkgs.stdenv.hostPlatform.isDarwin then {
       package = null; # use official .app on macOS
     } else {
       systemd.enable = true; # use service to make it faster on linux
@@ -206,7 +206,7 @@ in
   # Standalone home-manager on the Macs has no system nix.gc, so old
   # generations and their store paths pile up. tui's home-manager runs inside
   # NixOS and has no generations of its own.
-  services.home-manager.autoExpire = lib.mkIf pkgs.stdenv.isDarwin {
+  services.home-manager.autoExpire = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
     frequency = "weekly";
     timestamp = "-30 days";

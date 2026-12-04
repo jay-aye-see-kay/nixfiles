@@ -1,6 +1,6 @@
 { pkgs, pkgs-unstable, lib, ... }:
 let
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
   # Shared source of truth for git aliases (see git-aliases.nix). Here we
   # generate g-prefixed abbrs only: gst -> "git status". The "git st" style

@@ -365,7 +365,7 @@ in
     alertmanager = amPort;
   };
 
-  services.journald.extraConfig = "SystemMaxUse=4G";
+  services.journald.settings.Journal.SystemMaxUse = "4G";
 
   weka.datasets."nosnap/prometheus" = "/var/lib/prometheus2";
 }

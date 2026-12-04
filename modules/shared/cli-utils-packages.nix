@@ -24,8 +24,8 @@ let
   ];
 
   platformSpecificPackages =
-    lib.optionals stdenv.isLinux linuxOnlyPackages
-    ++ lib.optionals (!stdenv.isLinux) darwinOnlyPackages;
+    lib.optionals stdenv.hostPlatform.isLinux linuxOnlyPackages
+    ++ lib.optionals (!stdenv.hostPlatform.isLinux) darwinOnlyPackages;
 in
 platformSpecificPackages ++ [
   # shells

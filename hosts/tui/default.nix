@@ -1,4 +1,4 @@
-{ config, pkgs, pkgs-unstable, ... }:
+{ config, pkgs, ... }:
 let publicKeys = import ../../publicKeys.nix;
 in
 {
@@ -119,7 +119,7 @@ in
     wireshark-cli
     mullvad-vpn
     pulsemixer
-    pkgs-unstable.qbittorrent
+    qbittorrent
     flyctl
     zathura
     vimiv-qt
@@ -127,9 +127,9 @@ in
     telegram-desktop
     bubblewrap
     socat
-    pkgs-unstable.localsend
-    pkgs-unstable.obsidian
-    pkgs-unstable.ghostty
+    localsend
+    obsidian
+    ghostty
 
     (pkgs.symlinkJoin {
       name = "dbeaver";

@@ -91,13 +91,13 @@ in
       # Dictionaries (for spell checking)
       aspell
       aspellDicts.en
-    ] ++ lib.optionals stdenv.isLinux [
+    ] ++ lib.optionals stdenv.hostPlatform.isLinux [
       # Rust toolchain (only on Linux; use rustup on macOS due to Netskope issues)
-      pkgs-unstable.rustc
-      pkgs-unstable.rustfmt
-      pkgs-unstable.cargo-edit
-      pkgs-unstable.cargo
-      pkgs-unstable.clippy
+      rustc
+      rustfmt
+      cargo-edit
+      cargo
+      clippy
       rust-analyzer
 
       # Ruby tools (primarily needed on Linux)
