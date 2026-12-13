@@ -17,7 +17,7 @@
 { config, ... }:
 let
   port = 8123;
-  tag = "2026.10.4";
+  tag = "2026.12.2";
   # The Zigbee stick (ZBT-1). ZHA stores this by-id path, so it's passed into
   # the container at the same path.
   zbt1 = "/dev/serial/by-id/usb-Nabu_Casa_Home_Assistant_Connect_ZBT-1_20d1413b0339ef11ab18ead154516304-if00-port0";

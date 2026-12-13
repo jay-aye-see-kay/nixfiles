@@ -194,8 +194,8 @@ in
         src = pkgs.fetchFromGitHub {
           owner = "g-plane";
           repo = "pnpm-shell-completion";
-          rev = "v0.5.2";
-          sha256 = "sha256-VCIT1HobLXWRe3yK2F3NPIuWkyCgckytLPi6yQEsSIE=";
+          rev = "v0.5.5";
+          sha256 = "sha256-lwtRSl0/oqgvFUtCkgExAVTiUt+7PwAD/8ufl+1MIMY=";
         };
       }
     ];
