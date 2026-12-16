@@ -9,6 +9,9 @@ let
     lib.mapAttrs (_: toGitAlias)
       (lib.filterAttrs (n: _: n != "-") gitShortAliases);
   darwinOnlyPackages = [
+    pkgs.docker-client
+    pkgs.docker-compose
+    pkgs.docker-credential-helpers
     pkgs.granted
     pkgs-unstable.mise
     pkgs.jira-cli-go
@@ -41,6 +44,9 @@ in
   programs.man.enable = false;
 
   home.sessionVariables = {
+    # Shared with Pi. Run scripts/setup-docker.sh from a regular terminal.
+    DOCKER_HOST = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin
+      "unix://${config.home.homeDirectory}/.lima/docker/sock/docker.sock";
     RIPGREP_CONFIG_PATH = "$HOME/.config/ripgreprc";
     DIRENV_LOG_FORMAT = "";
     NPM_CONFIG_PREFIX = "${config.home.homeDirectory}/.npm-global"; # so `npm -g` works

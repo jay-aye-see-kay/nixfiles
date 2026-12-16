@@ -167,11 +167,6 @@ in
     (if isDarwin then ''
       ${pkgs-unstable.mise}/bin/mise activate fish | source
 
-      if test -d $HOME/.rd/bin
-          # rancher's docker binaries
-          fish_add_path $HOME/.rd/bin
-      end
-
       # homebrew stuff (generated with /opt/homebrew/bin/brew shellenv)
       #
       set -gx HOMEBREW_NO_ANALYTICS "1"
