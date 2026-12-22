@@ -12,7 +12,6 @@ let
     pkgs.docker-client
     pkgs.docker-compose
     pkgs.docker-credential-helpers
-    pkgs.granted
     pkgs-unstable.mise
     pkgs.jira-cli-go
     pkgs.google-cloud-sdk

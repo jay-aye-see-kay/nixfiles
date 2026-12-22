@@ -122,11 +122,6 @@ in
       pbp = if isDarwin then "pbpaste" else "wl-paste";
       # decompress using deflate algo, used in the Building Git book
       inflate = "${pkgs.pigz}/bin/pigz --decompress --zlib --stdout";
-
-      assume = lib.mkIf isDarwin
-        "source ${pkgs.granted}/share/assume.fish";
-      granted-refresh = lib.mkIf isDarwin
-        "granted sso populate --sso-region us-west-2 https://cultureamp.awsapps.com/start";
     };
 
     shellInit = ''
@@ -143,12 +138,12 @@ in
       fish_add_path "$HOME/.yarn/bin" # yarn
       fish_add_path "$HOME/.cargo/bin" # rust
 
-      # source granted completions if they exist `granted completion --shell fish` to put them there
-      # bit of a hack; would be nicer if we could do this the nix way
-      if test -f $HOME/.config/fish/completions/granted_completer_fish.fish
-          source $HOME/.config/fish/completions/granted_completer_fish.fish
+      # Granted (brew install common-fate/granted/granted)
+      if test -f /opt/homebrew/bin/assume.fish
+          alias assume "source /opt/homebrew/bin/assume.fish"
+          alias granted-refresh "granted sso populate --sso-region us-west-2 https://cultureamp.awsapps.com/start"
+          set -x GRANTED_ALIAS_CONFIGURED true
       end
-      set -x GRANTED_ALIAS_CONFIGURED true
 
       # Git subcommand abbreviations
       ${gitAbbrs}
