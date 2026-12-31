@@ -18,7 +18,7 @@ buildNpmPackage {
     ];
   };
   nodejs = nodejs_24;
-  npmDepsHash = "sha256-UmWSLSVCDqlLDcfvGf8qcBrWdy/lO9KnPlvwpssbZjA=";
+  npmDepsHash = "sha256-t9YTpRh7HJI9eeJJi5sTFy6mSH3ceYgBdlrK0gtCW8k=";
 
   # buildPhase runs `npm run build` (tsc, noEmitOnError)
   installPhase = ''
