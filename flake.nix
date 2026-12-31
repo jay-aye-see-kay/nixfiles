@@ -26,7 +26,7 @@
     rex.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
-  outputs = { nixpkgs, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-unstable-darwin, nixos-hardware, home-manager, disko, sops-nix, vpn-confinement, rex, ... }@inputs:
+  outputs = { self, nixpkgs, nixpkgs-darwin, nixpkgs-unstable, nixpkgs-unstable-darwin, nixos-hardware, home-manager, disko, sops-nix, vpn-confinement, rex, ... }@inputs:
     let
       username = "jack";
 
@@ -43,6 +43,10 @@
       pkgsUnstable = {
         "x86_64-linux" = import nixpkgs-unstable {
           system = "x86_64-linux";
+          config.allowUnfree = true;
+        };
+        "aarch64-linux" = import nixpkgs-unstable {
+          system = "aarch64-linux";
           config.allowUnfree = true;
         };
         "aarch64-darwin" = import nixpkgs-unstable-darwin {
@@ -138,6 +142,29 @@
           }
         ];
       };
+
+      # pipit: Raspberry Pi 5 for an agent
+      nixosConfigurations.pipit = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = {
+          inherit inputs;
+          pkgs-unstable = pkgsUnstable."aarch64-linux";
+        };
+        modules = [
+          { nixpkgs.config.allowUnfree = true; }
+          ./hosts/pipit
+          ./modules/nixos
+          {
+            modules.cli-utils.enable = true;
+          }
+        ];
+      };
+
+      # SD card image to install pipit from
+      packages.aarch64-linux.pipit-image =
+        (self.nixosConfigurations.pipit.extendModules {
+          modules = [ ./hosts/pipit/image.nix ];
+        }).config.system.build.sdImage;
 
       # home laptop (NixOS)
       nixosConfigurations.tui = nixpkgs.lib.nixosSystem {

@@ -83,6 +83,13 @@ snap-explain target:
 weka-deploy:
   nix run nixpkgs#nixos-rebuild -- switch --flake .#weka --build-host jack@weka --target-host jack@weka --sudo
 
+pipit-deploy:
+  nix run nixpkgs#nixos-rebuild -- switch --flake .#pipit --build-host jack@pipit --target-host jack@pipit --sudo
+
+# Pin the latest Pi Roam release for pipit
+roam-update:
+  curl -fsS https://dl.earendil.com/pi-roam/stable/manifest.json -o hosts/pipit/roam/manifest.json
+
 # Unlock weka's encrypted ZFS root over initrd SSH, passphrase from 1Password.
 # initrd login shell is systemd-tty-ask-password-agent, which needs a tty/-tt
 weka-unlock:
