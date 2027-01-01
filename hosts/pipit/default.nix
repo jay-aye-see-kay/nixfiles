@@ -11,7 +11,7 @@ let
   ];
 in
 {
-  imports = [ ./hardware.nix ./data.nix ./roam ];
+  imports = [ ./hardware.nix ./data.nix ./packages.nix ./roam ];
 
   networking = {
     hostName = "pipit";

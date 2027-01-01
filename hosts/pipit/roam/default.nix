@@ -39,21 +39,7 @@ in
     createHome = false;
   };
 
-  environment.systemPackages = [ pi-roam roam-login ] ++ (with pkgs; [
-    # For the agents. npm also installs Roam's plugins.
-    gcc
-    gh
-    git
-    gnumake
-    jq
-    nodejs
-    python3
-    ripgrep
-    uv
-  ]);
-
-  # Programs the agents download (npm, uv) expect a normal Linux
-  programs.nix-ld.enable = true;
+  environment.systemPackages = [ pi-roam roam-login ];
 
   systemd.services.pi-roam = {
     description = "Pi Roam";
